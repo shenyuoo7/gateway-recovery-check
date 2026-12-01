@@ -1,0 +1,23 @@
+{
+  "system_board": {
+    "board_name": "openwrt,one"
+  },
+  "wan_status": {
+    "up": true,
+    "l3_device": "eth0",
+    "device": "eth0",
+    "ipv4-address": [
+      {
+        "address": "192.0.2.2",
+        "mask": 24
+      }
+    ]
+  },
+  "carrier": {
+    "eth0": 1
+  },
+  "probe": {
+    "gateway": true,
+    "upstream": false
+  }
+}
