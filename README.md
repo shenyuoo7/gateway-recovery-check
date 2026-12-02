@@ -1,8 +1,28 @@
-# 可现场恢复的 ARM 网络网关
+# OpenWrt 网关广域网分层诊断系统
 
-小型现场网关需要给终端分配地址并转发流量。系统升级或以太网链路异常时，运维人员要区分启动故障、端口掉线和上游不通。
+汇集 OpenWrt One 板卡标识、物理网口载波、逻辑 WAN 状态和连通性探测快照，逐层定位掉线原因。结果返回具体网口和首个未通过的检查，供网关联调复查。
 
-[代码、样例和运行方式](portfolio/README.md)
+**[查看核心源码 · `gateway_triage.py`](gateway_triage.py)**
 
-原工程 https://github.com/openwrt/openwrt ，对应提交为 `20ce29310bc9354c93caab8e72dfffcb6fcdc2e8`。
-需要原工程接口的用例，请检出此版本，将本仓库的 portfolio 目录放在其根目录，再按项目说明运行。
+[test_portfolio.py](test_portfolio.py) · [demo.json](demo.json)
+
+## 快速运行
+
+在本仓库根目录运行。环境要求：Python 3.11 或更高版本。
+
+```sh
+python gateway_triage.py demo.json
+python -B -m unittest discover -s . -v
+```
+
+样例包含故障记录，诊断命令返回 1 表示检出了样例中的异常。
+
+## 验证范围
+
+在离线样例中，eth0 有载波且已取得 IPv4 地址，默认网关可达，故障定位为上游探测失败。另一用例中，WAN 缺少设备名仍能定位物理掉线。
+
+[输入格式、接口说明与更多用法](IMPLEMENTATION.md)
+
+## 接口与来源
+
+接口或数据格式参考 openwrt。[来源与对应版本](UPSTREAM.md)
