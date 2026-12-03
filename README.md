@@ -18,8 +18,4 @@ python -B -m unittest discover -s . -v
 
 - [查看核心源码 · gateway_triage.py](project-extensions/gateway-recovery-check/gateway_triage.py)
 - [网关软件包](package) · [设备平台](target) · [交叉编译工具链](toolchain)
-- [接口、输入格式与示例](project-extensions/gateway-recovery-check/IMPLEMENTATION.md)
-
-## 开源组件与许可
-
-OpenWrt 提供路由器系统与网络配置。 [OpenWrt 固定版本](https://github.com/openwrt/openwrt/tree/20ce29310bc9354c93caab8e72dfffcb6fcdc2e8) · [构建文档](README.upstream.md) · [许可说明](COPYING)
+- [接口、输入格式与示例](project-extensions/gateway-recovery-check/IMPLEMENTATION.md) · [OpenWrt 工程文档](README.upstream.md)
